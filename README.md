@@ -2,7 +2,7 @@
 
 A Seq2Seq LSTM with attention for a low-resource language pair, with SentencePiece subwords.
 
-I first built a version of this project in 2024 during the Fusemachines AI Fellowship. That code was lost with an old laptop, so this is a new implementation written in December 2026, not the original code.
+I first built a version of this project in 2024 during the Fusemachines AI Fellowship. That code was lost with an old laptop, so this is a new implementation written in December 2026, not the original code. It was rebuilt with AI assistance.
 
 ## Use
 
