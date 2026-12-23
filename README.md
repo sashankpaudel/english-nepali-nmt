@@ -27,7 +27,20 @@ python train.py --src data/train.en --tgt data/train.ne \
 
 Run the same command again to resume. Cleaning keeps 177,175 of 494,270 raw pairs.
 
-No BLEU score has been recorded yet for this version.
+## Results
+
+Measured in December 2026 after 10 epochs (about 5.8 hours on a laptop CPU), 9.3M parameters, greedy decoding.
+
+| Test set | Sentences | BLEU | chrF2 |
+|---|---|---|---|
+| FLORES-101 devtest | 1,012 | 4.21 | 30.27 |
+| Held out from the training corpora | 1,000 | 23.37 | 46.38 |
+
+Scored with sacreBLEU 2.6.0 (`nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp`).
+
+FLORES is the result to compare with other systems, and it is weak: most benchmark sentences are not usable translations. Common errors are repeated phrases, garbled names and rare words, and lost meaning. The held-out score is much higher because those sentences come from the same sources as the training data, mostly web pages.
+
+Dev loss was still falling when training reached its time limit, so this model is not fully trained.
 
 ## Tests
 
