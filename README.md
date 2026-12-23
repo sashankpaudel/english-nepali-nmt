@@ -42,6 +42,20 @@ FLORES is the result to compare with other systems, and it is weak: most benchma
 
 Dev loss was still falling when training reached its time limit, so this model is not fully trained.
 
+## Comparison with a pretrained model
+
+`finetune_nllb.py` scores [NLLB-200 distilled 600M](https://huggingface.co/facebook/nllb-200-distilled-600M) (Meta, non-commercial licence) and fine-tunes it with LoRA (rank 16, 4.7M trainable parameters, 6,000 steps, 89 minutes on a 4 GB laptop GPU). The checkpoint with the lowest FLORES dev loss (step 5,000) was scored.
+
+| System, FLORES-101 devtest | BLEU | chrF2 |
+|---|---|---|
+| LSTM trained from scratch | 4.21 | 30.27 |
+| NLLB-200, unchanged | **16.69** | **53.83** |
+| NLLB-200 + LoRA on this corpus | 15.47 | 52.51 |
+
+Fine-tuning made NLLB worse, although dev loss fell from 1.71 to 1.37. The gap remains after normalising digits and final punctuation (18.58 against 16.59 BLEU), so it is not only a formatting difference. The tuned model more often writes postpositions as separate words and leaves names in Latin script, patterns that are also in the web-crawled training text. The likely cause is that text, much of which appears to be machine translated; this has not been tested with a cleaner corpus.
+
+The NLLB score is Meta's model, not a result of this project.
+
 ## Tests
 
 ```bash
